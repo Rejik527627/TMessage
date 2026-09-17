@@ -1,0 +1,737 @@
+:root {
+
+  --lg-bg-color: rgba(255, 255, 255, 0.25);
+  --lg-highlight: rgba(255, 255, 255, 0.75);
+  --lg-text: #ffffff;
+  --lg-grey: #444739;
+
+  --az-1: #7fe3ff;
+  --az-2: #38b6ff;
+  --az-3: #0f8cff;
+  --az-4: #0a5fd6;
+}
+
+
+/* =========================================================
+   BASE
+   ========================================================= */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+
+  margin: 0;
+  padding: 2rem 0;
+
+  min-height: 100vh;
+
+  display: flex;
+  flex-direction: column;
+
+  align-items: center;
+  justify-content: center;
+
+  font-family:
+    Inter,
+    -apple-system,
+    BlinkMacSystemFont,
+    "SF Pro Display",
+    "SF Pro Text",
+    sans-serif;
+
+  background:
+    url("https://images.unsplash.com/photo-1588943211346-0908a1fb0b01?crop=entropy&cs=srgb&fm=jpg&q=85")
+    center / cover;
+
+  animation:
+    bg-move 8s ease-in-out infinite alternate;
+}
+
+
+@keyframes bg-move {
+
+  from {
+    background-position: center center;
+  }
+
+  to {
+    background-position: center top;
+  }
+
+}
+
+
+/* =========================================================
+   CONTAINERS
+   ========================================================= */
+
+.container {
+
+  display: flex;
+  flex-direction: column;
+
+  gap: 1rem;
+
+  flex-wrap: wrap;
+
+  justify-content: center;
+
+}
+
+.container--mobile {
+  min-width: 32rem;
+}
+
+.container--inline {
+  display: flex;
+  flex-direction: row;
+}
+
+
+/* =========================================================
+   GENERAL GLASS
+   ========================================================= */
+
+.glass-container {
+
+  position: relative;
+
+  display: flex;
+  align-items: center;
+
+  background: transparent;
+
+  border-radius: 2rem;
+
+  overflow: hidden;
+
+  flex: 1 1 auto;
+
+  box-shadow:
+    0 6px 6px rgba(0, 0, 0, 0.2),
+    0 0 20px rgba(0, 0, 0, 0.1);
+
+  color: var(--lg-text);
+
+}
+
+
+.glass-container--rounded {
+  border-radius: 3rem;
+}
+
+.glass-container--large {
+  flex: 1 1 auto;
+}
+
+.glass-container--medium {
+  flex: 1 1 auto;
+}
+
+.glass-container--small {
+  flex: 0 1 auto;
+}
+
+
+.glass-filter,
+.glass-overlay,
+.glass-specular {
+
+  position: absolute;
+
+  inset: 0;
+
+  border-radius: inherit;
+
+}
+
+
+.glass-filter {
+
+  z-index: 0;
+
+  backdrop-filter:
+    blur(4px);
+
+  -webkit-backdrop-filter:
+    blur(4px);
+
+  filter:
+    saturate(120%)
+    brightness(1.15);
+
+}
+
+
+.glass-overlay {
+
+  z-index: 1;
+
+  background:
+    var(--lg-bg-color);
+
+}
+
+
+.glass-specular {
+
+  z-index: 2;
+
+  box-shadow:
+    inset 1px 1px 0 var(--lg-highlight),
+    inset 0 0 5px var(--lg-highlight);
+
+}
+
+
+.glass-content {
+
+  position: relative;
+
+  z-index: 3;
+
+  display: flex;
+
+  flex: 1 1 auto;
+
+  align-items: center;
+
+  justify-content: space-around;
+
+  padding: 12px 28px;
+
+  gap: 1rem;
+
+  flex-wrap: wrap;
+
+}
+
+
+/* =========================================================
+   PLAYER
+   ========================================================= */
+
+.player {
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  width: 100%;
+
+  min-height: 5rem;
+
+}
+
+
+.player__inner {
+
+  display: flex;
+
+  align-items: center;
+
+  flex: 1 1 auto;
+
+  transition:
+    opacity 0.14s ease,
+    filter 0.14s ease,
+    transform 0.18s cubic-bezier(.34,1.2,.64,1);
+
+}
+
+
+.player__inner--out {
+
+  opacity: 0;
+
+  filter: blur(8px);
+
+  transform:
+    scale(.98)
+    translateY(2px);
+
+}
+
+
+.player__inner--in {
+
+  animation:
+    player-in .24s cubic-bezier(.22,1,.36,1);
+
+}
+
+
+@keyframes player-in {
+
+  0% {
+
+    opacity: 0;
+
+    filter: blur(10px);
+
+    transform:
+      scale(1.02)
+      translateY(-2px);
+
+  }
+
+  60% {
+
+    opacity: 1;
+
+    filter: blur(1.5px);
+
+    transform:
+      scale(.998)
+      translateY(0);
+
+  }
+
+  100% {
+
+    opacity: 1;
+
+    filter: blur(0);
+
+    transform:
+      scale(1)
+      translateY(0);
+
+  }
+
+}
+
+
+.player__thumb {
+
+  display: flex;
+
+  align-items: center;
+
+}
+
+
+.player__img {
+
+  width: 5rem;
+  height: 5rem;
+
+  object-fit: cover;
+
+  border-radius: .5rem;
+
+  margin-right: 1rem;
+
+}
+
+
+.player__legend {
+  color: black;
+}
+
+
+.player__legend__title,
+.player__legend__sub-title {
+
+  margin: 0;
+
+  font-size: 1rem;
+
+}
+
+
+.player__legend__title {
+  font-weight: 600;
+}
+
+
+.player__legend__sub-title {
+  opacity: .6;
+}
+
+
+/* =========================================================
+   NAVIGATION
+   ========================================================= */
+
+.glass-item {
+
+  position: relative;
+
+  z-index: 2;
+
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: center;
+
+  text-align: center;
+
+  color: var(--lg-grey);
+
+  cursor: pointer;
+
+  padding: .5rem 2.5rem;
+
+  border-radius: 3rem;
+
+  transition:
+    color .35s ease;
+
+  transform-origin: center;
+
+}
+
+
+.glass-item svg {
+
+  fill: var(--lg-grey);
+
+  height: 50px;
+
+  margin-bottom: .25rem;
+
+  filter:
+    drop-shadow(
+      0 0 3px
+      rgba(255,255,255,.25)
+    );
+
+  transition:
+    transform .35s cubic-bezier(.34,1.4,.64,1),
+    fill .35s ease;
+
+}
+
+
+.glass-item:hover svg {
+  transform: scale(1.06);
+}
+
+
+.glass-item:active svg {
+  transform: scale(.94);
+}
+
+
+.glass-item--active {
+  color: var(--az-3);
+}
+
+
+.glass-item--active svg {
+
+  fill: var(--az-3);
+
+  transform: scale(1.03);
+
+}
+
+
+/* =========================================================
+   NAV JELLY
+   ========================================================= */
+
+.jelly {
+
+  animation:
+    jelly .55s cubic-bezier(.22,1,.36,1);
+
+}
+
+
+.jelly svg {
+
+  animation:
+    jelly-svg .55s cubic-bezier(.22,1,.36,1);
+
+}
+
+
+@keyframes jelly {
+
+  0% {
+    transform: scale(1,1);
+  }
+
+  30% {
+    transform: scale(1.03,.97);
+  }
+
+  55% {
+    transform: scale(.99,1.01);
+  }
+
+  75% {
+    transform: scale(1.01,.99);
+  }
+
+  100% {
+    transform: scale(1,1);
+  }
+
+}
+
+
+@keyframes jelly-svg {
+
+  0% {
+    transform: scale(1,1);
+  }
+
+  30% {
+    transform: scale(1.08,.94);
+  }
+
+  55% {
+    transform: scale(.96,1.04);
+  }
+
+  75% {
+    transform: scale(1.03,.98);
+  }
+
+  100% {
+    transform: scale(1.03,1.03);
+  }
+
+}
+
+
+/* =========================================================
+   NAV INDICATOR
+   ========================================================= */
+
+.glass-indicator {
+
+  position: absolute;
+
+  top: 50%;
+  left: 0;
+
+  height: 80%;
+  width: 0;
+
+  transform:
+    translateY(-50%);
+
+  background:
+    rgba(0,0,0,.25);
+
+  border-radius: 3rem;
+
+  transition:
+    left .5s cubic-bezier(.34,1.25,.64,1),
+    width .5s cubic-bezier(.34,1.25,.64,1);
+
+  z-index: 1;
+
+  pointer-events: none;
+
+}
+
+
+/* =========================
+   APPLE LIQUID GLASS SWITCH
+   ========================= */
+
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 64px;
+  height: 38px;
+  flex-shrink: 0;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  border-radius: 999px;
+}
+
+.switch__input {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+/* Базовая зелёная капсула */
+.switch__track {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: linear-gradient(
+    180deg,
+    #34e07c 0%,
+    #19d066 42%,
+    #12b85a 100%
+  );
+  box-shadow:
+    0 0 0 1px rgba(0, 140, 70, 0.18),
+    0 8px 24px rgba(18, 200, 100, 0.28),
+    0 2px 6px rgba(0, 0, 0, 0.12),
+    inset 0 1px 1px rgba(255, 255, 255, 0.45),
+    inset 0 -2px 4px rgba(0, 90, 40, 0.18);
+  transition:
+    background 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.35s ease,
+    filter 0.35s ease;
+  overflow: visible;
+}
+
+/* Лёгкое внутреннее свечение трека */
+.switch__track::before {
+  content: "";
+  position: absolute;
+  inset: 2px;
+  border-radius: inherit;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.28),
+    rgba(255, 255, 255, 0.05) 36%,
+    transparent 60%
+  );
+  pointer-events: none;
+}
+
+/* OFF-состояние трека */
+.switch__input:not(:checked) + .switch__track {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.55) 0%,
+    rgba(235, 235, 235, 0.5) 48%,
+    rgba(210, 210, 210, 0.46) 100%
+  );
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.35),
+    0 6px 18px rgba(0, 0, 0, 0.12),
+    inset 0 1px 1px rgba(255, 255, 255, 0.55),
+    inset 0 -1px 2px rgba(0, 0, 0, 0.08);
+}
+
+/* =========================
+   THUMB — стеклянная капсула
+   ========================= */
+
+.switch__thumb {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 32px;
+  height: 32px;
+  border-radius: 999px;
+  box-sizing: border-box;
+
+  background:
+    linear-gradient(
+      160deg,
+      rgba(255, 255, 255, 0.78) 0%,
+      rgba(255, 255, 255, 0.38) 38%,
+      rgba(255, 255, 255, 0.16) 72%,
+      rgba(255, 255, 255, 0.28) 100%
+    );
+
+  border: 1.5px solid rgba(255, 255, 255, 0.78);
+
+  box-shadow:
+    0 4px 14px rgba(0, 0, 0, 0.18),
+    0 1px 2px rgba(0, 0, 0, 0.08),
+    inset 0 1px 1px rgba(255, 255, 255, 0.95),
+    inset 0 -2px 4px rgba(0, 0, 0, 0.06);
+
+  backdrop-filter: blur(14px) saturate(160%) brightness(1.05);
+  -webkit-backdrop-filter: blur(14px) saturate(160%) brightness(1.05);
+
+  transition:
+    left 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+    width 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.35s ease,
+    background 0.35s ease;
+
+  overflow: hidden;
+  z-index: 2;
+}
+
+/* Верхний блик как на фото Apple */
+.switch__thumb-shine {
+  position: absolute;
+  top: 2px;
+  left: 4px;
+  right: 4px;
+  height: 11px;
+  border-radius: 999px;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.95) 0%,
+    rgba(255, 255, 255, 0.35) 55%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  pointer-events: none;
+}
+
+/* Стеклянная кайма / refraction */
+.switch__thumb-glass {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.35),
+    inset 0 -8px 10px rgba(255, 255, 255, 0.08);
+  background:
+    radial-gradient(
+      120% 90% at 30% 20%,
+      rgba(255, 255, 255, 0.35),
+      transparent 45%
+    ),
+    radial-gradient(
+      90% 80% at 70% 85%,
+      rgba(255, 255, 255, 0.12),
+      transparent 50%
+    );
+}
+
+/* ON: thumb уезжает вправо */
+.switch__input:checked + .switch__track .switch__thumb {
+  left: 29px;
+  background:
+    linear-gradient(
+      160deg,
+      rgba(255, 255, 255, 0.88) 0%,
+      rgba(255, 255, 255, 0.42) 40%,
+      rgba(230, 255, 245, 0.18) 72%,
+      rgba(255, 255, 255, 0.30) 100%
+    );
+  box-shadow:
+    0 5px 16px rgba(0, 110, 60, 0.18),
+    0 2px 4px rgba(0, 0, 0, 0.12),
+    inset 0 1px 1px rgba(255, 255, 255, 1),
+    inset 0 -2px 5px rgba(0, 80, 40, 0.06);
+}
+
+/* =========================
+   PRESS — как у Apple, thumb чуть удлиняется
+   ========================= */
+
+.switch:active .switch__thumb {
+  width: 38px;
+}
+
+.switch__input:checked:active + .switch__track .switch__thumb {
+  left: 23px;
+  width: 38px;
+}
+
+/* =========================
+   FOCUS
+   ========================= */
+
+.switch__input:focus-visible + .switch__track {
+  outline: 2px solid rgba(40, 220, 140, 0.55);
+  outline-offset: 3px;
+}

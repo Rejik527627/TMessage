@@ -1,0 +1,47 @@
+{
+  "name": "tmessage-desktop",
+  "version": "1.0.0",
+  "description": "TMessage Desktop",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win"
+  },
+  "devDependencies": {
+    "electron": "^33.0.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.tmessage.desktop",
+    "productName": "TMessage",
+    "directories": {
+      "output": "dist_exe"
+    },
+    "files": [
+      "main.js",
+      "package.json"
+    ],
+    "extraResources": [
+      { "from": "../server/dist/server.cjs", "to": "server/dist/server.cjs" },
+      { "from": "../server/prisma/schema.sql", "to": "server/schema.sql" },
+      { "from": "../server/node_modules/.prisma", "to": "server/node_modules/.prisma" },
+      {
+        "from": "../server/node_modules/@prisma",
+        "to": "server/node_modules/@prisma",
+        "filter": ["client/**", "client/**/*"]
+      },
+      { "from": "../web/dist", "to": "client" },
+      { "from": "../server/pg", "to": "pg" },
+      { "from": "../web/public/favicon.png", "to": "client/favicon.png" }
+    ],
+    "win": {
+      "target": [
+        "portable"
+      ],
+      "icon": "build/icon.ico"
+    },
+    "portable": {
+      "artifactName": "TMessage.exe"
+    }
+  }
+}

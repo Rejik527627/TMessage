@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TMessage</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-theme="light" data-theme-style="dark">
+
+  <!-- SVG-спрайт иконок -->
+  <svg style="display: none;">
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M21 21l-4.3-4.3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+    <symbol id="i-more-vertical" viewBox="0 0 24 24"><circle cx="12" cy="5" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="12" cy="19" r="1.6" fill="currentColor"/></symbol>
+    <symbol id="i-pencil" viewBox="0 0 24 24"><path d="M4 20h4L20 8l-4-4L4 16v4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M14 6l4 4" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3l2.7 5.5 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.8 1-6.1L3.2 9.4l6.1-.9L12 3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="i-archive" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="4" rx="1" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 8v11a1 1 0 001 1h12a1 1 0 001-1V8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 12h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-story" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3" fill="currentColor"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 21c1.5-4 5-6 8-6s6.5 2 8 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-wallet" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 10h18" stroke="currentColor" stroke-width="2"/><circle cx="17" cy="14.5" r="1.2" fill="currentColor"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M19.4 15a1.7 1.7 0 00.3 1.9l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.9-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1-1.6 1.7 1.7 0 00-1.9.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.9 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1 1.7 1.7 0 00-.3-1.9l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.9.3H10a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.9-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.9V10a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+    <symbol id="i-attach" viewBox="0 0 24 24"><path d="M21 12l-8.5 8.5a5 5 0 11-7-7L14 5a3.5 3.5 0 115 5l-8.5 8.5a2 2 0 11-3-3L15 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-smile" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="9" cy="10" r="1.2" fill="currentColor"/><circle cx="15" cy="10" r="1.2" fill="currentColor"/><path d="M8.5 14.5c1 1.3 2.3 2 3.5 2s2.5-.7 3.5-2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="12" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 11a7 7 0 0014 0M12 18v3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-scissors" viewBox="0 0 24 24"><circle cx="6" cy="6" r="3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="6" cy="18" r="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 4L8.12 15.88M14.47 14.48L20 20M8.12 8.12L12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-switch" viewBox="0 0 24 24"><path d="M7 4l-3 3 3 3M4 7h11a4 4 0 010 8h-3M17 20l3-3-3-3M20 17H9a4 4 0 010-8h3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9.5 9a2.5 2.5 0 115 0c0 1.5-2.5 2-2.5 3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="17" r="1" fill="currentColor"/></symbol>
+    <symbol id="i-bug" viewBox="0 0 24 24"><rect x="8" y="7" width="8" height="12" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 11H3M8 15H3M16 11h5M16 15h5M9 7l-2-3M15 7l2-3M12 19v3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v14M6 13l6 6 6-6M4 21h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-pip" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><rect x="12" y="12" width="7" height="5" rx="1" fill="currentColor"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 8a6 6 0 1112 0c0 7 3 9 3 9H3s3-2 3-9zM10.3 21a2 2 0 003.4 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-database" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="i-key" viewBox="0 0 24 24"><circle cx="7" cy="15" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 12l10-10M15 7l3 3M18 4l3 3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V7z" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 00-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 00-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 000-7.8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+    <symbol id="i-volume" viewBox="0 0 24 24"><path d="M11 5L6 9H3v6h3l5 4V5zM15.5 8.5a5 5 0 010 7M18 6a9 9 0 010 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-monitor" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 20h8M12 16v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 12h18M12 3a14 14 0 010 18 14 14 0 010-18z" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="i-keyboard" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M6 11h.01M10 11h.01M14 11h.01M18 11h.01M7 14h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-premium" viewBox="0 0 24 24"><path d="M12 3l2.7 5.5 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.8 1-6.1L3.2 9.4l6.1-.9L12 3z" fill="currentColor"/></symbol>
+    <symbol id="i-gift" viewBox="0 0 24 24"><rect x="3" y="9" width="18" height="12" rx="1" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 13h18M12 9v12M8 9a3 3 0 010-6c2 0 4 3 4 6M16 9a3 3 0 000-6c-2 0-4 3-4 6" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 3a9 9 0 100 18 2 2 0 001.5-3.3 2 2 0 011.5-3.3H18a3 3 0 003-3c0-4.4-4-8.4-9-8.4z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="7.5" cy="11" r="1.2" fill="currentColor"/><circle cx="10.5" cy="7.5" r="1.2" fill="currentColor"/><circle cx="15" cy="8" r="1.2" fill="currentColor"/></symbol>
+    <symbol id="i-battery" viewBox="0 0 24 24"><rect x="2" y="7" width="18" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M22 11v2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><rect x="4" y="9" width="10" height="6" fill="currentColor"/></symbol>
+    <symbol id="i-cake" viewBox="0 0 24 24"><path d="M4 21h16v-8c0-2-2-3-3-3H7c-1 0-3 1-3 3v8zM12 10V6M9 6h6M12 3v1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="9" cy="10" r="2" fill="currentColor"/><path d="M21 16l-5-5L5 20" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24"><path d="M3 8a2 2 0 012-2h2l1-2h8l1 2h2a2 2 0 012 2v10a2 2 0 01-2 2H5a2 2 0 01-2-2V8z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="13" r="4" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M6 3h9l5 5v13a1 1 0 01-1 1H6a1 1 0 01-1-1V4a1 1 0 011-1z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M14 3v6h6" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="6" cy="18" r="3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="18" cy="16" r="3" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 2a7 7 0 00-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 00-7-7z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="9" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12l5 5L20 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-contact" viewBox="0 0 24 24"><circle cx="12" cy="9" r="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 21c1-4 4-6 7-6s6 2 7 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-save" viewBox="0 0 24 24"><path d="M5 4h11l3 3v13a1 1 0 01-1 1H5a1 1 0 01-1-1V5a1 1 0 011-1z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 4v6h8V4M8 20v-6h8v6" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 15V5a2 2 0 012-2h10" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="i-reply" viewBox="0 0 24 24"><path d="M9 14L4 9l5-5M4 9h11a5 5 0 015 5v5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4a1 1 0 011-1h6a1 1 0 011 1v2M19 6l-1 14a2 2 0 01-2 2H8a2 2 0 01-2-2L5 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-logout" viewBox="0 0 24 24">
+      <path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9"
+            fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+  </svg>
+
+  <!-- SVG-фильтр рефракции -->
+  <svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+    <filter id="liquid-lens" x="0%" y="0%" width="100%" height="100%" filterUnits="objectBoundingBox">
+      <feComponentTransfer in="SourceAlpha" result="alpha"><feFuncA type="identity" /></feComponentTransfer>
+      <feGaussianBlur in="alpha" stdDeviation="50" result="blur" />
+      <feDisplacementMap in="SourceGraphic" in2="blur" scale="50" xChannelSelector="A" yChannelSelector="A" />
+    </filter>
+  </svg>
+
+  <div class="app">
+    <aside class="sidebar glass glass--sidebar">
+      <span class="glass-filter"></span>
+      <span class="glass-overlay"></span>
+      <span class="glass-specular"></span>
+
+      <header class="sidebar__header glass glass--header">
+        <span class="glass-filter"></span>
+        <span class="glass-overlay"></span>
+        <span class="glass-specular"></span>
+
+        <button class="icon-btn burger" id="burger"><svg width="22" height="22"><use href="#i-menu"/></svg></button>
+        <div class="search">
+          <svg width="16" height="16"><use href="#i-search"/></svg>
+          <input type="text" placeholder="Поиск">
+        </div>
+        <div class="sidebar__avatars">
+          <div class="mini-avatar mini-avatar--green">T</div>
+          <div class="mini-avatar mini-avatar--purple">A</div>
+        </div>
+      </header>
+
+      <ul class="chat-list glass glass--list" id="chatList">
+        <span class="glass-filter"></span>
+        <span class="glass-overlay"></span>
+        <span class="glass-specular"></span>
+
+        <li class="chat-item chat-item--active" data-chat="favorites">
+          <div class="avatar avatar--green">И</div>
+          <div class="chat-item__body">
+            <div class="chat-item__title">Избранное</div>
+            <div class="chat-item__preview" id="preview-favorites">Последнее сообщение</div>
+          </div>
+        </li>
+        <li class="chat-item" data-chat="user">
+          <div class="avatar avatar--purple">П</div>
+          <div class="chat-item__body">
+            <div class="chat-item__title">Пользователь</div>
+            <div class="chat-item__preview" id="preview-user">Текст последнего сообщения</div>
+          </div>
+          <div class="chat-item__meta">12:31</div>
+        </li>
+      </ul>
+
+      <button class="fab"><svg width="22" height="22"><use href="#i-pencil"/></svg></button>
+    </aside>
+
+    <main class="chat glass glass--chat">
+      <span class="glass-filter"></span>
+      <span class="glass-overlay"></span>
+      <span class="glass-specular"></span>
+
+      <header class="chat__header glass glass--header">
+        <span class="glass-filter"></span>
+        <span class="glass-overlay"></span>
+        <span class="glass-specular"></span>
+
+        <div class="avatar avatar--green" id="chatAvatar">И</div>
+        <div class="chat__info">
+          <div class="chat__name" id="chatName">Избранное</div>
+          <div class="chat__status" id="chatStatus">сохранённые сообщения</div>
+        </div>
+        <div class="chat__actions">
+          <button class="icon-btn"><svg width="20" height="20"><use href="#i-search"/></svg></button>
+          <button class="icon-btn"><svg width="20" height="20"><use href="#i-phone"/></svg></button>
+          <button class="icon-btn"><svg width="20" height="20"><use href="#i-more-vertical"/></svg></button>
+        </div>
+      </header>
+
+      <div class="chat__messages-wrapper glass glass--messages">
+        <span class="glass-filter"></span>
+        <span class="glass-overlay"></span>
+        <span class="glass-specular"></span>
+
+        <div class="chat__messages" id="chatMessages"></div>
+      </div>
+
+      <div class="attach-preview" id="attachPreview"></div>
+
+      <footer class="chat__input glass glass--input">
+        <span class="glass-filter"></span>
+        <span class="glass-overlay"></span>
+        <span class="glass-specular"></span>
+
+        <button class="icon-btn" id="attachBtn"><svg width="20" height="20"><use href="#i-attach"/></svg></button>
+        <input type="file" id="fileInput" hidden>
+        <input type="file" id="imageInput" accept="image/*,video/*" hidden>
+        <input type="text" id="messageInput" placeholder="Написать сообщение..." autocomplete="off">
+        <button class="icon-btn" id="emojiBtn"><svg width="20" height="20"><use href="#i-smile"/></svg></button>
+        <button class="icon-btn" id="sendBtn"><svg width="20" height="20"><use href="#i-send"/></svg></button>
+      </footer>
+    </main>
+  </div>
+
+  <!-- МЕНЮ ВЛОЖЕНИЙ -->
+  <div class="attach-menu glass glass--menu" id="attachMenu">
+    <span class="glass-filter"></span>
+    <span class="glass-overlay"></span>
+    <span class="glass-specular"></span>
+
+    <a class="attach-menu__item" data-attach="media">
+      <span class="attach-menu__icon"><svg width="22" height="22"><use href="#i-image"/></svg></span>
+      <span class="attach-menu__label">Фото или видео</span>
+    </a>
+    <a class="attach-menu__item" data-attach="camera">
+      <span class="attach-menu__icon"><svg width="22" height="22"><use href="#i-camera"/></svg></span>
+      <span class="attach-menu__label">Камера</span>
+    </a>
+    <a class="attach-menu__item" data-attach="file">
+      <span class="attach-menu__icon"><svg width="22" height="22"><use href="#i-file"/></svg></span>
+      <span class="attach-menu__label">Файл</span>
+    </a>
+    <a class="attach-menu__item" data-attach="music">
+      <span class="attach-menu__icon"><svg width="22" height="22"><use href="#i-music"/></svg></span>
+      <span class="attach-menu__label">Музыка</span>
+    </a>
+    <a class="attach-menu__item" data-attach="location">
+      <span class="attach-menu__icon"><svg width="22" height="22"><use href="#i-pin"/></svg></span>
+      <span class="attach-menu__label">Геопозиция</span>
+    </a>
+    <a class="attach-menu__item" data-attach="list">
+      <span class="attach-menu__icon"><svg width="22" height="22"><use href="#i-check"/></svg></span>
+      <span class="attach-menu__label">Список</span>
+    </a>
+    <a class="attach-menu__item" data-attach="contact">
+      <span class="attach-menu__icon"><svg width="22" height="22"><use href="#i-contact"/></svg></span>
+      <span class="attach-menu__label">Контакт</span>
+    </a>
+    <div class="attach-menu__divider"></div>
+    <a class="attach-menu__item" data-attach="wallet">
+      <span class="attach-menu__icon"><svg width="22" height="22"><use href="#i-wallet"/></svg></span>
+      <span class="attach-menu__label">Кошелёк</span>
+    </a>
+  </div>
+
+  <!-- ЭМОДЗИ -->
+  <div class="emoji-panel glass glass--emoji" id="emojiPanel">
+    <span class="glass-filter"></span>
+    <span class="glass-overlay"></span>
+    <span class="glass-specular"></span>
+    <div class="emoji-panel__grid" id="emojiGrid"></div>
+  </div>
+
+  <!-- КОНТЕКСТНОЕ МЕНЮ -->
+  <div class="ctx-menu glass glass--menu" id="ctxMenu">
+    <span class="glass-filter"></span>
+    <span class="glass-overlay"></span>
+    <span class="glass-specular"></span>
+
+    <a class="ctx-menu__item" data-action="reply">
+      <span class="ctx-menu__icon"><svg width="18" height="18"><use href="#i-reply"/></svg></span>
+      Ответить
+    </a>
+    <a class="ctx-menu__item" data-action="copy">
+      <span class="ctx-menu__icon"><svg width="18" height="18"><use href="#i-copy"/></svg></span>
+      Копировать
+    </a>
+    <a class="ctx-menu__item" data-action="save">
+      <span class="ctx-menu__icon"><svg width="18" height="18"><use href="#i-save"/></svg></span>
+      Сохранить как…
+    </a>
+    <div class="ctx-menu__divider"></div>
+    <a class="ctx-menu__item ctx-menu__item--danger" data-action="delete">
+      <span class="ctx-menu__icon"><svg width="18" height="18"><use href="#i-trash"/></svg></span>
+      Удалить
+    </a>
+  </div>
+
+  <!-- ПРОСМОТР ФОТО/ВИДЕО -->
+  <div class="viewer" id="viewer">
+    <button class="viewer__close" id="viewerClose">
+      <svg width="28" height="28" viewBox="0 0 24 24">
+        <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+    </button>
+    <div class="viewer__content" id="viewerContent"></div>
+  </div>
+
+  <div class="menu-overlay" id="menuOverlay"></div>
+
+  <!-- МЕНЮ -->
+  <aside class="menu glass glass--menu" id="menu">
+    <span class="glass-filter"></span>
+    <span class="glass-overlay"></span>
+    <span class="glass-specular"></span>
+
+    <header class="menu__account">
+      <div class="avatar avatar--green">T</div>
+      <div class="menu__account-info">
+        <div class="menu__account-name">Удалённый аккаунт</div>
+        <div class="menu__account-sub">+7 000 000 0000</div>
+      </div>
+    </header>
+
+    <nav class="menu__list">
+      <a class="menu__item"><span class="menu__icon"><svg width="20" height="20"><use href="#i-star"/></svg></span><span class="menu__label">Избранное</span></a>
+      <a class="menu__item"><span class="menu__icon"><svg width="20" height="20"><use href="#i-archive"/></svg></span><span class="menu__label">Архив</span><span class="menu__badge">57</span></a>
+      <a class="menu__item"><span class="menu__icon"><svg width="20" height="20"><use href="#i-story"/></svg></span><span class="menu__label">Мои истории</span></a>
+      <a class="menu__item"><span class="menu__icon"><svg width="20" height="20"><use href="#i-user"/></svg></span><span class="menu__label">Контакты</span></a>
+      <a class="menu__item"><span class="menu__icon"><svg width="20" height="20"><use href="#i-wallet"/></svg></span><span class="menu__label">Кошелёк</span></a>
+      <a class="menu__item" id="settingsBtn"><span class="menu__icon"><svg width="20" height="20"><use href="#i-settings"/></svg></span><span class="menu__label">Настройки</span></a>
+      <a class="menu__item menu__item--more" id="moreBtn">
+        <span class="menu__icon"><svg width="20" height="20"><use href="#i-more-vertical"/></svg></span>
+        <span class="menu__label">Ещё</span>
+        <span class="menu__arrow"><svg width="18" height="18"><use href="#i-chevron"/></svg></span>
+      </a>
+    </nav>
+  </aside>
+
+  <!-- ПОДМЕНЮ -->
+  <aside class="submenu glass glass--submenu" id="submenu">
+    <span class="glass-filter"></span>
+    <span class="glass-overlay"></span>
+    <span class="glass-specular"></span>
+
+    <a class="submenu__item" id="themeToggle">
+      <span class="submenu__icon" id="themeIcon"><svg width="20" height="20"><use href="#i-moon"/></svg></span>
+      <span class="submenu__label" id="themeLabel">Светлый режим</span>
+    </a>
+    <a class="submenu__item"><span class="submenu__icon"><svg width="20" height="20"><use href="#i-scissors"/></svg></span><span class="submenu__label">Без анимации</span></a>
+
+    <div class="submenu__divider"></div>
+
+    <a class="submenu__item"><span class="submenu__icon"><svg width="20" height="20"><use href="#i-switch"/></svg></span><span class="submenu__label">Переключиться на версию A</span></a>
+    <a class="submenu__item"><span class="submenu__icon"><svg width="20" height="20"><use href="#i-help"/></svg></span><span class="submenu__label">Возможности TMessage</span></a>
+    <a class="submenu__item"><span class="submenu__icon"><svg width="20" height="20"><use href="#i-bug"/></svg></span><span class="submenu__label">Сообщить об ошибке</span></a>
+    <a class="submenu__item"><span class="submenu__icon"><svg width="20" height="20"><use href="#i-download"/></svg></span><span class="submenu__label">Установить приложение</span></a>
+    <a class="submenu__item"><span class="submenu__icon"><svg width="20" height="20"><use href="#i-pip"/></svg></span><span class="submenu__label">Картинка в картинке</span></a>
+
+    <div class="submenu__version">TMessage Web 2.2 (676)</div>
+  </aside>
+
+  <!-- ПАНЕЛЬ НАСТРОЕК -->
+  <aside class="settings glass glass--settings" id="settings">
+    <span class="glass-filter"></span>
+    <span class="glass-overlay"></span>
+    <span class="glass-specular"></span>
+
+    <header class="panel__header glass glass--header">
+      <span class="glass-filter"></span>
+      <span class="glass-overlay"></span>
+      <span class="glass-specular"></span>
+
+      <button class="icon-btn" id="settingsBack"><svg width="22" height="22"><use href="#i-chevron-left"/></svg></button>
+      <div class="panel__title">Настройки</div>
+      <div class="panel__actions">
+        <button class="icon-btn"><svg width="20" height="20"><use href="#i-search"/></svg></button>
+        <button class="icon-btn"><svg width="20" height="20"><use href="#i-more-vertical"/></svg></button>
+      </div>
+    </header>
+
+    <div class="settings__scroll">
+      <section class="settings__profile">
+        <div class="settings__avatar">T</div>
+        <div class="settings__name">Удалённый аккаунт</div>
+        <div class="settings__sub">был(а) только что</div>
+        <div class="settings__music">♫ С418 - Aria Math &gt;</div>
+      </section>
+
+      <section class="settings__group">
+        <div class="settings__row">
+          <span class="settings__row-icon" style="background:#22c55e"><svg width="18" height="18"><use href="#i-phone"/></svg></span>
+          <div class="settings__row-body">
+            <div class="settings__row-title">+7 000 000 0000</div>
+            <div class="settings__row-sub">Телефон</div>
+          </div>
+        </div>
+        <div class="settings__row">
+          <span class="settings__row-icon" style="background:#a855f7"><svg width="18" height="18"><use href="#i-cake"/></svg></span>
+          <div class="settings__row-body">
+            <div class="settings__row-title">17 августа 2000 г. (26 лет)</div>
+            <div class="settings__row-sub">День рождения</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="settings__group">
+        <div class="settings__row"><span class="settings__row-icon" style="background:#ef4444"><svg width="18" height="18"><use href="#i-bell"/></svg></span><div class="settings__row-body"><div class="settings__row-title">Уведомления и звук</div></div></div>
+        <div class="settings__row"><span class="settings__row-icon" style="background:#22c55e"><svg width="18" height="18"><use href="#i-database"/></svg></span><div class="settings__row-body"><div class="settings__row-title">Данные и память</div></div></div>
+        <div class="settings__row"><span class="settings__row-icon" style="background:#9ca3af"><svg width="18" height="18"><use href="#i-key"/></svg></span><div class="settings__row-body"><div class="settings__row-title">Конфиденциальность</div></div></div>
+        <div class="settings__row" id="generalBtn"><span class="settings__row-icon" style="background:#9ca3af"><svg width="18" height="18"><use href="#i-settings"/></svg></span><div class="settings__row-body"><div class="settings__row-title">Общие настройки</div></div></div>
+        <div class="settings__row"><span class="settings__row-icon" style="background:#3b82f6"><svg width="18" height="18"><use href="#i-folder"/></svg></span><div class="settings__row-body"><div class="settings__row-title">Папки с чатами</div></div></div>
+        <div class="settings__row"><span class="settings__row-icon" style="background:#ef4444"><svg width="18" height="18"><use href="#i-heart"/></svg></span><div class="settings__row-body"><div class="settings__row-title">Стикеры и эмодзи</div></div></div>
+        <div class="settings__row"><span class="settings__row-icon" style="background:#22c55e"><svg width="18" height="18"><use href="#i-volume"/></svg></span><div class="settings__row-body"><div class="settings__row-title">Звук и камера</div></div></div>
+        <div class="settings__row"><span class="settings__row-icon" style="background:#3b82f6"><svg width="18" height="18"><use href="#i-monitor"/></svg></span><div class="settings__row-body"><div class="settings__row-title">Устройства</div></div><div class="settings__value">4</div></div>
+        <div class="settings__row"><span class="settings__row-icon" style="background:#a855f7"><svg width="18" height="18"><use href="#i-globe"/></svg></span><div class="settings__row-body"><div class="settings__row-title">Язык</div></div><div class="settings__value">Русский</div></div>
+        <div class="settings__row"><span class="settings__row-icon" style="background:#f59e0b"><svg width="18" height="18"><use href="#i-keyboard"/></svg></span><div class="settings__row-body"><div class="settings__row-title">Сочетания клавиш</div></div></div>
+      </section>
+
+      <section class="settings__group">
+        <div class="settings__row"><span class="settings__row-icon" style="background:#a855f7"><svg width="18" height="18"><use href="#i-premium"/></svg></span><div class="settings__row-body"><div class="settings__row-title">TMessage Premium</div></div></div>
+        <div class="settings__row"><span class="settings__row-icon" style="background:#f59e0b"><svg width="18" height="18"><use href="#i-star"/></svg></span><div class="settings__row-body"><div class="settings__row-title">Мои звёзды</div></div><div class="settings__value">8</div></div>
+        <div class="settings__row"><span class="settings__row-icon" style="background:#f59e0b"><svg width="18" height="18"><use href="#i-gift"/></svg></span><div class="settings__row-body"><div class="settings__row-title">Отправить подарок</div></div></div>
+      </section>
+
+      <section class="settings__group">
+        <div class="settings__row settings__row--danger" id="logoutBtn">
+          <span class="settings__row-icon" style="background:#ef4444"><svg width="18" height="18"><use href="#i-logout"/></svg></span>
+          <div class="settings__row-body"><div class="settings__row-title">Выйти из аккаунта</div></div>
+        </div>
+      </section>
+    </div>
+  </aside>
+
+  <!-- ВЛОЖЕННАЯ ПАНЕЛЬ: ОБЩИЕ НАСТРОЙКИ -->
+  <aside class="settings glass glass--settings" id="generalSettings">
+    <span class="glass-filter"></span>
+    <span class="glass-overlay"></span>
+    <span class="glass-specular"></span>
+
+    <header class="panel__header glass glass--header">
+      <span class="glass-filter"></span>
+      <span class="glass-overlay"></span>
+      <span class="glass-specular"></span>
+
+      <button class="icon-btn" id="generalBack"><svg width="22" height="22"><use href="#i-chevron-left"/></svg></button>
+      <div class="panel__title">Общие настройки</div>
+    </header>
+
+    <div class="settings__scroll">
+
+      <section class="settings__group">
+        <div class="settings__section-title">Настройки</div>
+
+        <div class="settings__slider-row">
+          <div class="settings__slider-label">
+            <span>Размер текста сообщений</span>
+            <span id="textSizeValue">18</span>
+          </div>
+          <input type="range" min="12" max="28" value="18" id="textSizeSlider" class="settings__slider">
+        </div>
+
+        <div class="settings__row">
+          <span class="settings__row-icon" style="background:#f59e0b"><svg width="18" height="18"><use href="#i-palette"/></svg></span>
+          <div class="settings__row-body"><div class="settings__row-title">Обои для чатов</div></div>
+        </div>
+        <div class="settings__row" id="ecoRow">
+          <span class="settings__row-icon" style="background:#a855f7"><svg width="18" height="18"><use href="#i-battery"/></svg></span>
+          <div class="settings__row-body"><div class="settings__row-title">Режим энергосбережения</div></div>
+          <div class="settings__value" id="ecoValue">Выкл.</div>
+        </div>
+      </section>
+
+      <section class="settings__group">
+        <div class="settings__section-title">Цветовая тема</div>
+
+        <div class="theme-previews">
+          <div class="theme-card" data-theme-choice="classic">
+            <div class="theme-card__preview theme-card__preview--classic">
+              <div class="theme-card__bar"></div>
+              <div class="theme-card__bubble"></div>
+            </div>
+            <div class="theme-card__label">Классическая</div>
+          </div>
+
+          <div class="theme-card" data-theme-choice="night">
+            <div class="theme-card__preview theme-card__preview--night">
+              <div class="theme-card__bar"></div>
+              <div class="theme-card__bubble"></div>
+            </div>
+            <div class="theme-card__label">Ночная</div>
+          </div>
+
+          <div class="theme-card" data-theme-choice="day">
+            <div class="theme-card__preview theme-card__preview--day">
+              <div class="theme-card__bar"></div>
+              <div class="theme-card__bubble"></div>
+            </div>
+            <div class="theme-card__label">Дневная</div>
+          </div>
+
+          <div class="theme-card theme-card--active" data-theme-choice="dark">
+            <div class="theme-card__preview theme-card__preview--dark">
+              <div class="theme-card__bar"></div>
+              <div class="theme-card__bubble"></div>
+            </div>
+            <div class="theme-card__label">Тёмная</div>
+          </div>
+
+          <div class="theme-card" data-theme-choice="retro">
+            <div class="theme-card__preview theme-card__preview--retro">
+              <div class="theme-card__bar"></div>
+              <div class="theme-card__bubble"></div>
+            </div>
+            <div class="theme-card__label">Ретро</div>
+          </div>
+        </div>
+
+        <div class="accent-dots">
+          <span class="accent-dot accent-dot--active" style="background:#3b82f6" data-accent="#3b82f6"></span>
+          <span class="accent-dot" style="background:#06b6d4" data-accent="#06b6d4"></span>
+          <span class="accent-dot" style="background:#22c55e" data-accent="#22c55e"></span>
+          <span class="accent-dot" style="background:#ec4899" data-accent="#ec4899"></span>
+          <span class="accent-dot" style="background:#f59e0b" data-accent="#f59e0b"></span>
+          <span class="accent-dot" style="background:#a855f7" data-accent="#a855f7"></span>
+          <span class="accent-dot" style="background:#ef4444" data-accent="#ef4444"></span>
+          <span class="accent-dot" style="background:#eab308" data-accent="#eab308"></span>
+          <span class="accent-dot" style="background:#6b7280" data-accent="#6b7280"></span>
+        </div>
+      </section>
+
+      <section class="settings__group">
+        <div class="settings__section-title">Формат времени</div>
+        <label class="settings__radio"><input type="radio" name="time" value="12"><span>12-часовой<br><small>09:08 AM</small></span></label>
+        <label class="settings__radio"><input type="radio" name="time" value="24" checked><span>24-часовой<br><small>09:08</small></span></label>
+      </section>
+
+    </div>
+  </aside>
+
+  <script src="script.js"></script>
+</body>
+</html>
