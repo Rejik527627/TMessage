@@ -1,31 +1,36 @@
 import { PrismaClient } from '@prisma/client';
-import bcrypt from 'bcryptjs';
 
 const prisma = new PrismaClient();
 
+/**
+ * Демо-данные TMessage.
+ *
+ * Авторизация в проекте — по номеру телефона и OTP-коду, пароля в схеме нет,
+ * поэтому у демо-пользователей заданы только телефоны: на экране входа введите
+ * номер и код из ответа `devCode` (dev-режим) или из лога сервера.
+ */
 async function main() {
-  console.log('Заполнение базы данных...\n');
-
-  const password = await bcrypt.hash('demo123', 10);
+  console.log('Заполнение базы данных...');
+  console.log();
 
   const usersData = [
-    { username: 'evgeniy', displayName: 'Евгений', bio: 'Создатель Vortex' },
-    { username: 'anastasia', displayName: 'Анастасия', bio: 'Дизайнер интерфейсов' },
-    { username: 'artem', displayName: 'Артём', bio: 'Frontend разработчик' },
-    { username: 'polina', displayName: 'Полина', bio: 'Backend разработчик' },
-    { username: 'daniil', displayName: 'Даниил', bio: 'DevOps инженер' },
-    { username: 'vladimir', displayName: 'Владимир', bio: 'Product Manager' },
+    { phone: '+79990000001', username: 'evgeniy', displayName: 'Евгений', bio: 'Создатель TMessage' },
+    { phone: '+79990000002', username: 'anastasia', displayName: 'Анастасия', bio: 'Дизайнер интерфейсов' },
+    { phone: '+79990000003', username: 'artem', displayName: 'Артём', bio: 'Frontend разработчик' },
+    { phone: '+79990000004', username: 'polina', displayName: 'Полина', bio: 'Backend разработчик' },
+    { phone: '+79990000005', username: 'daniil', displayName: 'Даниил', bio: 'DevOps инженер' },
+    { phone: '+79990000006', username: 'vladimir', displayName: 'Владимир', bio: 'Product Manager' },
   ];
 
   const users = await Promise.all(
     usersData.map((u) =>
       prisma.user.upsert({
-        where: { username: u.username },
-        update: { displayName: u.displayName, bio: u.bio },
+        where: { phone: u.phone },
+        update: { username: u.username, displayName: u.displayName, bio: u.bio },
         create: {
+          phone: u.phone,
           username: u.username,
           displayName: u.displayName,
-          password,
           bio: u.bio,
           isOnline: false,
         },
@@ -34,13 +39,13 @@ async function main() {
   );
 
   console.log(`Создано ${users.length} пользователей`);
-
-  console.log('\n--- Тестовые аккаунты ---');
-  console.log('Пароль для всех: demo123\n');
+  console.log();
+  console.log('--- Тестовые аккаунты (вход по номеру + OTP-код) ---');
   for (const user of users) {
-    console.log(`  ${user.username} (${user.displayName})`);
+    console.log(`  ${user.phone}  @${user.username} (${user.displayName})`);
   }
-  console.log('\nЗаполнение завершено!');
+  console.log();
+  console.log('Заполнение завершено!');
 }
 
 main()
